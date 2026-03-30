@@ -1,0 +1,26 @@
+6.1
+- Khi bấm Cancel màn hình sẽ hiện "You have chosen No"
+- Cách tùy chỉnh các tùy chọn cho người dùng
+  + Chỉ hiện 2 nút "Yes" và "No": Thêm tham số JOptionPane.YES_NO_OPTION vào hàm
+        int option = JOptionPane.showConfirmDialog(null, 
+        "Do you want to change to the first class?", 
+        "Select an Option", 
+        JOptionPane.YES_NO_OPTION);
+  + Tùy chỉnh nhãn nút "I do" và "I don't": Sử dụng hàm showOptionDialog
+import javax.swing.JOptionPane;
+public class ChoosingOption {
+    public static void main(String[] args) {
+        Object[] options = {"I do", "I don't"};
+        int option = JOptionPane.showOptionDialog(null,
+                "Do you want to change to the first class?", 
+                "Confirmation",                               
+                JOptionPane.YES_NO_OPTION,                    
+                JOptionPane.QUESTION_MESSAGE,                 
+                null,                                         
+                options,                                      
+                options[0]);                                  
+        JOptionPane.showMessageDialog(null, "You've chosen: " 
+                + (option == JOptionPane.YES_OPTION ? "I do" : "I don't"));
+        System.exit(0);
+    }
+}
