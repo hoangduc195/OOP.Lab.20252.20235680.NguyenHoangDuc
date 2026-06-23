@@ -1,102 +1,48 @@
 package hust.soict.dsai.aims.cart;
-import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+
+import java.util.ArrayList;
+import hust.soict.dsai.aims.media.Media; 
+import java.util.List;
 
 public class Cart {
-	public static final int MAX_NUMBERS_ORDERED = 20;
-	private DigitalVideoDisc itemsOrdered[] =
-			new DigitalVideoDisc[MAX_NUMBERS_ORDERED];
-	private int qtyOrdered = 0;
+    // Thay mảng cũ bằng ArrayList chứa Media
+    private ArrayList<Media> itemsOrdered = new ArrayList<Media>();
 
-    public void addDigitalVideoDisc(DigitalVideoDisc disc) {
-        if (qtyOrdered < MAX_NUMBERS_ORDERED) {
-            itemsOrdered[qtyOrdered] = disc;
-            qtyOrdered++;
-            System.out.println("The disc has been added");
+ // 2. Phương thức thêm Media
+    public void addMedia(Media media) {
+        if (!itemsOrdered.contains(media)) {
+            itemsOrdered.add(media);
+            System.out.println("Added successfully!");
         } else {
-            System.out.println("The cart is almost full");
-        }
-    }
-    public void addDigitalVideoDisc(DigitalVideoDisc [] dvdList) {
-        for (DigitalVideoDisc disc : dvdList) {
-            addDigitalVideoDisc(disc); 
+            System.out.println("Already in cart!");
         }
     }
 
-    public void addDigitalVideoDisc(DigitalVideoDisc dvd1, DigitalVideoDisc dvd2) {
-        addDigitalVideoDisc(dvd1);
-        addDigitalVideoDisc(dvd2);
-    }
-
-    public void removeDigitalVideoDisc(DigitalVideoDisc disc) {
-    	int indexToRemove = -1;
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i] == disc) {
-                indexToRemove = i;
-                break;
-            }
-        }
-
-        if (indexToRemove != -1) {
-            for (int i = indexToRemove; i < qtyOrdered - 1; i++) {
-                itemsOrdered[i] = itemsOrdered[i + 1];
-            }
-            itemsOrdered[qtyOrdered - 1] = null;
-            qtyOrdered--; 
-            System.out.println("The disc has been removed.");
+    // 3. Phương thức xóa Media
+    public void removeMedia(Media media) {
+        if (itemsOrdered.remove(media)) {
+            System.out.println("Removed successfully!");
         } else {
-            System.out.println("The disc is not in the cart.");
+            System.out.println("Not found!");
         }
     }
+
+    // 4. Phương thức tính tổng tiền
     public float totalCost() {
-        float sum = 0;
-        for (int i = 0; i < qtyOrdered; i++) {
-            sum += itemsOrdered[i].getCost();
-        }
-        return sum;
+        float total = 0;
+        for (Media m : itemsOrdered) total += m.getCost();
+        return total;
     }
- // 1. Phương thức in hóa đơn giỏ hàng
+
+    // 5. Phương thức in giỏ hàng (cần cho case "See current cart")
     public void print() {
-        System.out.println("***********************CART***********************");
-        System.out.println("Ordered Items:");
-        
-        float totalCost = 0;
-        for (int i = 0; i < qtyOrdered; i++) {
-            // Tận dụng hàm toString() đã viết ở class DigitalVideoDisc
-            System.out.println((i + 1) + ". " + itemsOrdered[i].toString());
-            totalCost += itemsOrdered[i].getCost();
-        }
-        
-        System.out.println("Total cost: " + totalCost + " $");
-        System.out.println("**************************************************");
+        System.out.println("****************CART****************");
+        for (Media m : itemsOrdered) System.out.println(m.toString());
+        System.out.println("Total: " + totalCost());
+        System.out.println("************************************");
     }
 
-    // 2. Tìm kiếm DVD theo mã ID
-    public void searchById(int id) {
-        boolean found = false;
-        for (int i = 0; i < qtyOrdered; i++) {
-            if (itemsOrdered[i].getId() == id) {
-                System.out.println("Found match: " + itemsOrdered[i].toString());
-                found = true;
-                break; // Vì ID là duy nhất nên tìm thấy là dừng vòng lặp luôn
-            }
-        }
-        if (!found) {
-            System.out.println("No DVD found with ID: " + id);
-        }
-    }
-
-    // 3. Tìm kiếm DVD theo tiêu đề (Title)
-    public void searchByTitle(String title) {
-        boolean found = false;
-        for (int i = 0; i < qtyOrdered; i++) {
-            // Sử dụng hàm bổ trợ isMatch() đã viết bên class DigitalVideoDisc
-            if (itemsOrdered[i].isMatch(title)) {
-                System.out.println("Found match: " + itemsOrdered[i].toString());
-                found = true;
-            }
-        }
-        if (!found) {
-            System.out.println("No DVD found with title containing: \"" + title + "\"");
-        }
+    public List<Media> getItemsOrdered() {
+        return itemsOrdered;
     }
 }
