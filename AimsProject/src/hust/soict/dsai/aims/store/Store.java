@@ -1,48 +1,35 @@
 package hust.soict.dsai.aims.store;
-import hust.soict.dsai.aims.disc.DigitalVideoDisc;
+
+import java.util.ArrayList;
+import hust.soict.dsai.aims.media.Media;
 
 public class Store {
+    // Sử dụng ArrayList<Media> thay cho mảng cũ
+    private ArrayList<Media> itemsInStore = new ArrayList<Media>();
 
-    private DigitalVideoDisc itemsInStore[] = new DigitalVideoDisc[100];
-    private int qtyInStore = 0; 
-
-    public void addDVD(DigitalVideoDisc dvd) {
-        if (dvd == null) {
-            System.out.println("Cannot add a null DVD!");
-            return;
-        }
-        if (qtyInStore < itemsInStore.length) {
-            itemsInStore[qtyInStore] = dvd;
-            qtyInStore++;
-            System.out.println("The DVD \"" + dvd.getTitle() + "\" has been added to the store.");
-        } else {
-            System.out.println("The store is full, cannot add more DVDs!");
-        }
+    public void addMedia(Media media) {
+        itemsInStore.add(media);
     }
 
-    public void removeDVD(DigitalVideoDisc dvd) {
-        if (dvd == null) {
-            System.out.println("Invalid DVD to remove!");
-            return;
-        }
-        
-        int foundIndex = -1;
-        for (int i = 0; i < qtyInStore; i++) {
-            if (itemsInStore[i] == dvd) {
-                foundIndex = i;
-                break;
-            }
-        }
+    // 3. Phương thức xóa khỏi kho
+    public void removeMedia(Media media) {
+        itemsInStore.remove(media);
+    }
 
-        if (foundIndex != -1) {
-            for (int i = foundIndex; i < qtyInStore - 1; i++) {
-                itemsInStore[i] = itemsInStore[i + 1];
+    // 4. PHƯƠNG THỨC QUAN TRỌNG: Tìm theo tiêu đề
+    public Media searchByTitle(String title) {
+        for (Media m : itemsInStore) {
+            if (m.getTitle().equalsIgnoreCase(title)) {
+                return m;
             }
-            itemsInStore[qtyInStore - 1] = null; 
-            qtyInStore--; 
-            System.out.println("The DVD \"" + dvd.getTitle() + "\" has been successfully removed from the store.");
-        } else {
-            System.out.println("The DVD \"" + dvd.getTitle() + "\" is not found in the store!");
         }
+        return null; // Không tìm thấy
+    }
+
+    // 5. Phương thức in kho
+    public void print() {
+        System.out.println("****************STORE***************");
+        for (Media m : itemsInStore) System.out.println(m.toString());
+        System.out.println("************************************");
     }
 }
