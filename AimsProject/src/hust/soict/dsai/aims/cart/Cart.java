@@ -3,7 +3,7 @@ import java.util.*;
 
 import javax.naming.LimitExceededException;
 
-import hust.soict.cybersec.aims.media.Media;
+import hust.soict.dsai.aims.media.Media;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
