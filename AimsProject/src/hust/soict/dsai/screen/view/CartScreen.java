@@ -1,13 +1,13 @@
-package hust.soict.cybersec.aims.screen;
+package hust.soict.dsai.aims.screen;
 
 import javax.swing.JFrame;
-import hust.soict.cybersec.aims.screen.controller.CartScreenController;
+import hust.soict.dsai.aims.screen.controller.CartScreenController;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import hust.soict.cybersec.aims.cart.Cart;
+import hust.soict.dsai.aims.cart.Cart;
 
 
 
@@ -35,7 +35,7 @@ public class CartScreen extends JFrame {
             @Override
             public void run() {
                 try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/hust/soict/cybersec/aims/screen/view/cart.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/hust/soict/dsai/aims/screen/view/cart.fxml"));
                     
                     CartScreenController controller = new CartScreenController(cart);
                     loader.setController(controller);
