@@ -38,6 +38,7 @@ public class SwingAccumulator extends JFrame {
         new SwingAccumulator();
     }
 
+	
     private class TfInputListener implements ActionListener {
 
 		@Override
