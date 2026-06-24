@@ -1,9 +1,9 @@
-package hust.soict.cybersec.aims.screen;
+package hust.soict.dsai.aims.screen;
 
 import javax.swing.JFrame;
 
-import hust.soict.cybersec.aims.media.CompactDisc;
-import hust.soict.cybersec.aims.screen.controller.AddTrackScreenController;
+import hust.soict.dsai.aims.media.CompactDisc;
+import hust.soict.dsai.aims.screen.controller.AddTrackScreenController;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.fxml.FXMLLoader;
@@ -34,7 +34,7 @@ public class AddTrack extends JFrame{
             @Override
             public void run() {
                 try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/hust/soict/cybersec/aims/screen/view/addTracks.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/hust/soict/dsai/aims/screen/view/addTracks.fxml"));
                     
                     AddTrackScreenController controller = new AddTrackScreenController(CD);
                     loader.setController(controller);
