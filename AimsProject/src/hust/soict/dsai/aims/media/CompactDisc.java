@@ -1,9 +1,14 @@
 package hust.soict.dsai.aims.media;
 import java.util.ArrayList;
 
-public class CompactDisc extends Disc {
+public class CompactDisc extends Disc implements Playable{
     private String artist;
     private ArrayList<Track> tracks = new ArrayList<Track>();
+
+    public String getArtist() {
+        return this.artist;
+    }
+
 
     public CompactDisc(int id, String title, String category, float cost, String director, int length, String artist) {
         super(id, title, category, cost, director, length);
@@ -34,5 +39,10 @@ public class CompactDisc extends Disc {
             totalLength += t.getLength();
         }
         return totalLength;
+    }
+    @Override
+    public void play() {
+        System.out.println("Playing CD: " + this.getTitle());
+        System.out.println("Playing CD: " + this.getArtist());
     }
 }
